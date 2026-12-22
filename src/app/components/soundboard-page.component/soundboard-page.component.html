@@ -1,0 +1,28 @@
+<div class="soundboard-page-contaniner">
+  <div class="soundboard-header">
+    <div class="titre">SoundBoard</div>
+    <div class="stop-sound-button" (click)="arreterSon()">
+      <img src="{{ lienBucket }}/stop.jpg" />
+    </div>
+  </div>
+
+  <div class="soundboard-wrapper">
+    <mat-grid-list cols="8" rowHeight="1:1">
+      @for (sound of allSounds(); track sound.nom) {
+        <mat-grid-tile>
+          <div
+            class="sound-button"
+            (click)="playSound(sound)"
+            [matTooltip]="sound.nom"
+            [ngClass]="{
+              'repeat-sound': sound.toRepeat,
+              'playing-sound': sound.son === currentPlayedSoundName(),
+            }"
+          >
+            <img src="{{ lienBucket }}/{{ sound.image }}" [ngClass]="{ 'not-avaliable': false }" />
+          </div>
+        </mat-grid-tile>
+      }
+    </mat-grid-list>
+  </div>
+</div>
