@@ -1,9 +1,9 @@
-import { Component, computed, effect, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { SoundsServices } from '../../services/sounds.services';
 import { tap } from 'rxjs';
 import { Sound } from '../../model/sound.model';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../../environments/environment.dev';
 import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 

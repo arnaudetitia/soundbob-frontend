@@ -1,0 +1,62 @@
+.login-page-container {
+  background-color: #101014;
+
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  .login-page-titre {
+    margin-bottom: 5vh;
+    padding: 1vh;
+    font-size: 5vh;
+    border: 1vh solid grey;
+    border-radius: 5vh;
+  }
+
+  .form-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 1rem;
+
+    width: 100vw;
+
+    mat-form-field {
+      width: 60%;
+    }
+
+    input {
+      width: 90%;
+      font-size: 5vh;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .connexion-button {
+    border: 1vh solid grey;
+    border-radius: 3vh;
+    padding: 1vh;
+    font-size: 3vh;
+
+    &:hover {
+      border-color: yellow;
+      cursor: pointer;
+    }
+  }
+}
