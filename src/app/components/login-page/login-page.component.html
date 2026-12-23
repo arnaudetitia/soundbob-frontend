@@ -1,0 +1,11 @@
+<div class="login-page-container">
+  <div class="login-page-titre">Mot de passe pour accéder à la soundboard</div>
+  <div class="form-container">
+    <form [formGroup]="roleMdpForm">
+      <mat-form-field>
+        <input matInput type="password" formControlName="roleMdp" />
+      </mat-form-field>
+    </form>
+    <div class="connexion-button" (click)="goToHomepage()">Se connecter</div>
+  </div>
+</div>
