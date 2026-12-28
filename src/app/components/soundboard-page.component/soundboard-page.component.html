@@ -6,23 +6,30 @@
     </div>
   </div>
 
-  <div class="soundboard-wrapper">
-    <mat-grid-list cols="8" rowHeight="1:1">
-      @for (sound of allSounds(); track sound.nom) {
-        <mat-grid-tile>
-          <div
-            class="sound-button"
-            (click)="playSound(sound)"
-            [matTooltip]="sound.nom"
-            [ngClass]="{
-              'repeat-sound': sound.toRepeat,
-              'playing-sound': sound.son === currentPlayedSoundName(),
-            }"
-          >
-            <img src="{{ lienBucket }}/{{ sound.image }}" [ngClass]="{ 'not-avaliable': false }" />
-          </div>
-        </mat-grid-tile>
-      }
-    </mat-grid-list>
-  </div>
+  @if (allSounds().length > 0) {
+    <div class="soundboard-wrapper">
+      <mat-grid-list cols="8" rowHeight="1:1">
+        @for (sound of allSounds(); track sound.nom) {
+          <mat-grid-tile>
+            <div
+              class="sound-button"
+              (click)="playSound(sound)"
+              [matTooltip]="sound.nom"
+              [ngClass]="{
+                'repeat-sound': sound.toRepeat,
+                'playing-sound': sound.son === currentPlayedSoundName(),
+              }"
+            >
+              <img
+                src="{{ lienBucket }}/{{ sound.image }}"
+                [ngClass]="{ 'not-avaliable': false }"
+              />
+            </div>
+          </mat-grid-tile>
+        }
+      </mat-grid-list>
+    </div>
+  } @else {
+    Veuillez patienter ...
+  }
 </div>
