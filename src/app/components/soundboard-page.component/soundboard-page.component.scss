@@ -12,6 +12,29 @@
 
   color: white;
 
+  .soundboard-filter {
+    form {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 75vw;
+
+      mat-form-field {
+        width: 35vw;
+      }
+    }
+
+    &.portrait-style {
+      form {
+        flex-direction: column;
+
+        mat-form-field {
+          width: 100%;
+        }
+      }
+    }
+  }
+
   .soundboard-header {
     display: flex;
     flex-direction: row;
