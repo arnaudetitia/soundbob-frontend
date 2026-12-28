@@ -72,8 +72,9 @@
 
   .soundboard-wrapper {
     width: 75vw;
-    height: 75vh;
-    overflow-y: scroll;
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
 
     .sound-button {
       box-sizing: border-box;
