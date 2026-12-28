@@ -6,10 +6,31 @@
     </div>
   </div>
 
-  @if (allSounds().length > 0) {
+  <div
+    class="soundboard-filter"
+    [ngClass]="{
+      'portrait-style': isPortrait(),
+    }"
+  >
+    <form [formGroup]="soundFilterForm">
+      <mat-form-field>
+        <mat-label>Rechercher ...</mat-label>
+        <input matInput formControlName="textValue" (input)="filterSounds()" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Rechercher ...</mat-label>
+        <mat-select formControlName="soundTypeValue" (valueChange)="updateTypeSoundFilter($event)">
+          <mat-option [value]="'ALL'">Tous les sons</mat-option>
+          <mat-option [value]="'JINGLE'">Jingles</mat-option>
+          <mat-option [value]="'AMBIANCE'">Ambiance</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </div>
+  @if (displaySounds().length > 0) {
     <div class="soundboard-wrapper">
       <mat-grid-list [cols]="nbCols()" rowHeight="1:1">
-        @for (sound of allSounds(); track sound.nom) {
+        @for (sound of displaySounds(); track sound.nom) {
           <mat-grid-tile>
             <div
               class="sound-button"
@@ -30,6 +51,10 @@
       </mat-grid-list>
     </div>
   } @else {
-    Veuillez patienter ...
+    @if (allSounds().length > 0) {
+      <div>Aucun son trouvé</div>
+    } @else {
+      <div>Veuillez patienter ...</div>
+    }
   }
 </div>
