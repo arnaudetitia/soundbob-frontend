@@ -2,7 +2,7 @@
   background-color: #101014;
 
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   padding: 0;
 
   display: flex;
@@ -114,6 +114,22 @@
         transform: scale(0.975);
         cursor: pointer;
       }
+    }
+  }
+}
+
+@media (max-width: 749px) {
+  .soundboard-page-contaniner {
+    height: auto;
+    min-height: 100dvh;
+    justify-content: flex-start;
+    padding: 2vh 0;
+
+    .soundboard-wrapper {
+      height: auto;
+      min-height: 0;
+      flex: 0 0 auto;
+      overflow: visible;
     }
   }
 }
