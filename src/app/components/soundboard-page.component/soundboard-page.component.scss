@@ -4,6 +4,7 @@
   width: 100vw;
   height: 100dvh;
   padding: 0;
+  padding-top: 1vh;
 
   display: flex;
   flex-direction: column;
@@ -46,15 +47,23 @@
       font-size: clamp(3vh, 7vh, 7vh);
     }
 
-    .stop-sound-button {
+    .menu-button {
       margin-left: 2vw;
       width: 10vh;
       height: 10vh;
       box-sizing: border-box;
-      border: 1vh solid red;
+      border: 1vh solid black;
       border-radius: 5px;
       background: transparent;
       overflow: hidden;
+
+      &.stop-sound-button {
+        border-color: red !important;
+      }
+
+      &.admin-button {
+        border-color: blueviolet;
+      }
 
       img {
         display: block;
