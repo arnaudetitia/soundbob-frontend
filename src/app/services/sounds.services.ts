@@ -7,10 +7,14 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class SoundsServices {
+export class SoundsService {
   constructor(private http: HttpClient) {}
 
   getAllSounds(): Observable<Sound[]> {
     return this.http.get<Sound[]>(`${environment.apiUrl}/sons`);
+  }
+
+  getAllPendingSounds(): Observable<Sound[]> {
+    return this.http.get<Sound[]>(`${environment.apiUrl}/sons/pending`);
   }
 }

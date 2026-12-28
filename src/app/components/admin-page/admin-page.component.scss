@@ -1,5 +1,6 @@
 .admin-page-container {
   background-color: #101014;
+  color: white;
 
   display: flex;
   flex-direction: column;
@@ -7,4 +8,47 @@
   width: 100vw;
   height: 100dvh;
   padding: 3vh;
+
+  .title {
+    margin-top: 2vh;
+    padding: 2vh;
+    font-size: 5vh;
+    width: fit-content;
+
+    border: 1vh solid lightgray;
+    border-radius: 5vh;
+  }
+
+  .table-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 2.5vh;
+    width: 100%;
+
+    th {
+      font-weight: bolder;
+    }
+
+    td {
+      padding: 1vh;
+
+      .ecoute-son {
+        &:hover {
+          color: blue;
+          cursor: pointer;
+        }
+      }
+
+      & mat-chip {
+        background-color: lightblue;
+        margin-left: 5px;
+      }
+    }
+
+    img {
+      max-width: 10vh;
+    }
+  }
 }

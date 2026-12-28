@@ -1,3 +1,40 @@
 <div class="admin-page-container">
   <bouton-retour></bouton-retour>
+  <div class="title">Gestion des sons</div>
+  <div class="table-wrapper">
+    <table mat-table [dataSource]="pendingSounds()">
+      <ng-container matColumnDef="nom">
+        <th mat-header-cell *matHeaderCellDef>Nom</th>
+        <td mat-header-cell *matCellDef="let sound">{{ sound.nom }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="tags">
+        <th mat-header-cell *matHeaderCellDef>Tags</th>
+        <td mat-header-cell *matCellDef="let sound">
+          @for (tag of sound.tags; track tag) {
+            <mat-chip>{{ tag }}</mat-chip>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="son">
+        <th mat-header-cell *matHeaderCellDef>Son</th>
+        <td mat-header-cell *matCellDef="let sound">
+          <mat-icon class="ecoute-son" (click)="ecouterSon(sound.son)">volume_up</mat-icon>
+          @if (nomSonEnEcoute() === sound.son) {
+            <mat-icon class="ecoute-son" (click)="arreterExtrait()">stop</mat-icon>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="image">
+        <th mat-header-cell *matHeaderCellDef>Image</th>
+        <td mat-header-cell *matCellDef="let sound">
+          <img src="{{ lienBucket }}/{{ sound.image }}" />
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
 </div>

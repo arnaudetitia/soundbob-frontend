@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit, signal } from '@angular/core';
-import { SoundsServices } from '../../services/sounds.services';
+import { SoundsService } from '../../services/sounds.services';
 import { tap } from 'rxjs';
 import { Sound } from '../../model/sound.model';
 import { MatGridListModule } from '@angular/material/grid-list';
@@ -47,7 +47,7 @@ export class SoundboardPageComponent implements OnInit {
   isAdmin = signal<boolean>(false);
 
   constructor(
-    private soundSevice: SoundsServices,
+    private soundSevice: SoundsService,
     private formBuilder: FormBuilder,
     private router: Router,
   ) {
