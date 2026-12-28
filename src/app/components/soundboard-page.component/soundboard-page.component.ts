@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, HostListener, OnInit, signal } from '@angular/core';
 import { SoundsServices } from '../../services/sounds.services';
 import { tap } from 'rxjs';
 import { Sound } from '../../model/sound.model';
@@ -6,6 +6,8 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { environment } from '../../../environments/environment';
 import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-soundboard-page.component',
@@ -21,9 +23,12 @@ export class SoundboardPageComponent implements OnInit {
   currentPlayedSoundName = signal<string | null>(null);
   currentPlayedSound: HTMLAudioElement | null = null;
 
+  nbCols = signal<number>(8);
+
   constructor(private soundSevice: SoundsServices) {}
 
   ngOnInit(): void {
+    this.computeNbColumns(window.innerWidth);
     this.soundSevice
       .getAllSounds()
       .pipe(
@@ -56,5 +61,16 @@ export class SoundboardPageComponent implements OnInit {
       this.currentPlayedSoundName.set('');
       this.currentPlayedSound = null;
     }
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    this.computeNbColumns(window.innerWidth);
+  }
+
+  computeNbColumns(width: number) {
+    if (width > 1500) {
+      this.nbCols.set(8);
+    } else this.nbCols.set(Math.max(8 - (1500 - width) / 200, 3));
   }
 }
