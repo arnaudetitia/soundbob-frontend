@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit, signal } from '@angular/core';
-import { SoundsServices } from '../../services/sounds.services';
+import { SoundsService } from '../../services/sounds.services';
 import { tap } from 'rxjs';
 import { Sound } from '../../model/sound.model';
 import { MatGridListModule } from '@angular/material/grid-list';
@@ -10,6 +10,9 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { SoundType } from '../../model/enum/sound-type.enum';
+import { LocalStorageKeys } from '../../model/enum/local-storage-keys.enum';
+import { Role } from '../../model/enum/roles.enum';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-soundboard-page.component',
@@ -41,9 +44,12 @@ export class SoundboardPageComponent implements OnInit {
 
   isPortrait = signal<boolean>(false);
 
+  isAdmin = signal<boolean>(false);
+
   constructor(
-    private soundSevice: SoundsServices,
+    private soundSevice: SoundsService,
     private formBuilder: FormBuilder,
+    private router: Router,
   ) {
     this.soundFilterForm = this.formBuilder.group({
       textValue: '',
@@ -63,6 +69,11 @@ export class SoundboardPageComponent implements OnInit {
         }),
       )
       .subscribe();
+
+    const role = localStorage.getItem(LocalStorageKeys.ROLE);
+    if (role === Role.ADMIN) {
+      this.isAdmin.set(true);
+    }
   }
 
   playSound(sound: Sound) {
@@ -114,6 +125,10 @@ export class SoundboardPageComponent implements OnInit {
           sound.tags.some((tag) => tag.includes(textValue)),
       ),
     );
+  }
+
+  goToAdminPage() {
+    this.router.navigate(['admin']);
   }
 
   @HostListener('window:resize')
