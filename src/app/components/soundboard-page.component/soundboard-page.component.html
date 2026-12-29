@@ -1,14 +1,21 @@
 <div class="soundboard-page-contaniner">
-  <div class="soundboard-header">
+  <div
+    class="soundboard-header"
+    [ngClass]="{
+      'portrait-style': isPortrait(),
+    }"
+  >
     <div class="titre">SoundBoard</div>
-    <div class="menu-button stop-sound-button" (click)="arreterSon()">
-      <img src="{{ lienBucket }}/stop.jpg" />
-    </div>
-    @if (isAdmin()) {
-      <div class="menu-button admin-button" (click)="goToAdminPage()">
-        <img src="{{ lienBucket }}/bouclier.png" />
+    <div class="header-buttons">
+      <div class="menu-button stop-sound-button" (click)="arreterSon()">
+        <img src="{{ lienBucket }}/stop.jpg" />
       </div>
-    }
+      @if (isAdmin()) {
+        <div class="menu-button admin-button" (click)="goToAdminPage()">
+          <img src="{{ lienBucket }}/bouclier.png" />
+        </div>
+      }
+    </div>
   </div>
 
   <div

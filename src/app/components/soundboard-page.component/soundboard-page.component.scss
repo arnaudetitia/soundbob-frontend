@@ -42,9 +42,18 @@
     align-items: center;
     justify-content: center;
 
+    &.portrait-style {
+      flex-direction: column;
+    }
+
     margin-bottom: 2vh;
     .titre {
       font-size: clamp(3vh, 7vh, 7vh);
+    }
+
+    .header-buttons {
+      display: flex;
+      flex-direction: row;
     }
 
     .menu-button {
