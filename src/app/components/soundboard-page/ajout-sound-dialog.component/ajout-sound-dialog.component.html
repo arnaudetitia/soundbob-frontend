@@ -1,0 +1,89 @@
+<h2 mat-title>Ajouter un nouveau son</h2>
+<mat-dialog-content class="ajout-sound-container">
+  <form [formGroup]="newSoundForm">
+    <mat-form-field>
+      <mat-label>Nom du son</mat-label>
+      <input matInput formControlName="nom" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Tags</mat-label>
+      <mat-chip-grid #tagsGrid formControlName="tags">
+        @for (tag of newSoundForm.get('tags')?.value; track tag) {
+          <mat-chip-row (removed)="removeTag(tag)">
+            {{ tag }}
+            <button matChipRemove>
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+        }
+        <input
+          [matChipInputFor]="tagsGrid"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          [matChipInputAddOnBlur]="true"
+          (matChipInputTokenEnd)="addAlias($event)"
+        />
+      </mat-chip-grid>
+    </mat-form-field>
+
+    <div class="sound-container">
+      <mat-form-field class="sound-field">
+        <mat-label>Son</mat-label>
+        <input matInput readonly formControlName="son" />
+        <button
+          matSuffix
+          mat-icon-button
+          aria-label="Effacer"
+          (click)="newSoundForm.patchValue({ son: '' })"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+      <input
+        type="file"
+        #fileInputSound
+        accept="audio/*"
+        class="hidden"
+        (change)="onSoundFileSelected($event)"
+      />
+      <button class="btn btn-file" (click)="fileInputSound.click()">
+        <mat-icon>audio_file</mat-icon>
+        Choisir...
+      </button>
+      @if (newSoundForm.get('son')?.valid) {
+        <mat-slide-toggle class="green-toggle" formControlName="toRepeat"
+          >Son à répéter
+        </mat-slide-toggle>
+      }
+    </div>
+
+    <div class="image-container">
+      <mat-form-field class="image-field">
+        <mat-label>Image</mat-label>
+        <input matInput readonly formControlName="image" />
+        <button
+          matSuffix
+          mat-icon-button
+          aria-label="Effacer"
+          (click)="newSoundForm.patchValue({ image: '' })"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+      <input
+        type="file"
+        #fileInputImage
+        accept="image/*"
+        class="hidden"
+        (change)="onImageFileSelected($event)"
+      />
+      <button class="btn btn-file" (click)="fileInputImage.click()">
+        <mat-icon>photo</mat-icon>
+        Choisir...
+      </button>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button class="btn" mat-dialog-close>Annuler</button>
+</mat-dialog-actions>
