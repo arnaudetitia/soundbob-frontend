@@ -7,10 +7,11 @@ import { Sound } from '../../model/sound.model';
 import { tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-admin-page',
-  imports: [BoutonRetourComponent, MatTableModule, MatChipsModule, MatIconModule],
+  imports: [BoutonRetourComponent, MatTableModule, MatChipsModule, MatIconModule, MatButtonModule],
   templateUrl: './admin-page.component.html',
   styleUrl: './admin-page.component.scss',
 })
@@ -19,10 +20,12 @@ export class AdminPageComponent implements OnInit {
 
   lienBucket = environment.imageDirectory;
 
-  displayedColumns = ['nom', 'tags', 'son', 'image'];
+  displayedColumns = ['nom', 'tags', 'son', 'image', 'action'];
 
   nomSonEnEcoute = signal<string>('');
   sonEnEcoute: HTMLAudioElement | null = null;
+
+  validatedSound = signal<number[]>([]);
 
   constructor(private soundService: SoundsService) {}
 
@@ -59,5 +62,16 @@ export class AdminPageComponent implements OnInit {
       this.nomSonEnEcoute.set('');
       this.sonEnEcoute = null;
     }
+  }
+
+  validateSound(sound: Sound) {
+    this.soundService
+      .validateSound(sound.id)
+      .pipe(
+        tap(() => {
+          this.validatedSound.update((value) => [...value, sound.id]);
+        }),
+      )
+      .subscribe();
   }
 }

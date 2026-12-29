@@ -35,6 +35,11 @@
     td {
       padding: 1vh;
 
+      .validate-sound-button {
+        background-color: blue;
+        color: white;
+      }
+
       .ecoute-son {
         &:hover {
           color: blue;
@@ -45,6 +50,10 @@
       & mat-chip {
         background-color: lightblue;
         margin-left: 5px;
+
+        &.validated {
+          background-color: rgb(4, 197, 4);
+        }
       }
     }
 
