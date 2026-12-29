@@ -17,4 +17,8 @@ export class SoundsService {
   getAllPendingSounds(): Observable<Sound[]> {
     return this.http.get<Sound[]>(`${environment.apiUrl}/sons/pending`);
   }
+
+  validateSound(idSound: number): Observable<void> {
+    return this.http.put<void>(`${environment.apiUrl}/sons/pending/${idSound}/validate`, {});
+  }
 }
