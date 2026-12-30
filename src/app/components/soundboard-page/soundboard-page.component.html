@@ -10,6 +10,9 @@
       <div class="menu-button stop-sound-button" (click)="arreterSon()">
         <img src="{{ lienBucket }}/stop.jpg" />
       </div>
+      <div class="menu-button ajout-sound-button" (click)="openAddSoundDialog()">
+        <img src="{{ lienBucket }}/ajout.jpg" />
+      </div>
       @if (isAdmin()) {
         <div class="menu-button admin-button" (click)="goToAdminPage()">
           <img src="{{ lienBucket }}/bouclier.png" />
