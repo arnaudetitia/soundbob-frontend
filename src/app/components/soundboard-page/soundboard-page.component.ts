@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, signal } from '@angular/core';
+import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { SoundsService } from '../../services/sounds.services';
 import { tap } from 'rxjs';
 import { Sound } from '../../model/sound.model';
@@ -13,6 +13,8 @@ import { SoundType } from '../../model/enum/sound-type.enum';
 import { LocalStorageKeys } from '../../model/enum/local-storage-keys.enum';
 import { Role } from '../../model/enum/roles.enum';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { AjoutSoundDialogComponent } from './ajout-sound-dialog.component/ajout-sound-dialog.component';
 
 @Component({
   selector: 'app-soundboard-page.component',
@@ -43,6 +45,8 @@ export class SoundboardPageComponent implements OnInit {
   nbCols = signal<number>(8);
 
   isPortrait = signal<boolean>(false);
+
+  openAddSoundDialogRef = inject(MatDialog);
 
   isAdmin = signal<boolean>(false);
 
@@ -125,6 +129,28 @@ export class SoundboardPageComponent implements OnInit {
           sound.tags.some((tag) => tag.includes(textValue)),
       ),
     );
+  }
+
+  openAddSoundDialog() {
+    const dialogRef = this.openAddSoundDialogRef.open(AjoutSoundDialogComponent, {
+      data: {
+        isAdmin: this.isAdmin(),
+      },
+      width: '75vw',
+      disableClose: true,
+    });
+
+    dialogRef
+      .afterClosed()
+      .pipe(
+        tap((soundUpdated) => {
+          if (soundUpdated) {
+            this.allSounds.set(soundUpdated);
+            this.filterSounds();
+          }
+        }),
+      )
+      .subscribe();
   }
 
   goToAdminPage() {
