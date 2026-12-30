@@ -134,7 +134,7 @@ export class SoundboardPageComponent implements OnInit {
   openAddSoundDialog() {
     const dialogRef = this.openAddSoundDialogRef.open(AjoutSoundDialogComponent, {
       data: {
-        isAdmin: this.isAdmin,
+        isAdmin: this.isAdmin(),
       },
       width: '75vw',
       disableClose: true,

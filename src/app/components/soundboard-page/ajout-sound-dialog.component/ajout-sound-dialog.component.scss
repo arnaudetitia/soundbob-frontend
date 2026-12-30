@@ -55,6 +55,18 @@ h2 {
   }
 }
 
+.annuler,
+.ajouter {
+  border: 1vh solid black;
+  font-size: 2vh;
+  font-weight: bolder;
+}
+
+.ajouter {
+  border-color: lime;
+  margin-left: 2vw;
+}
+
 .hidden {
   display: none;
 }
