@@ -12,6 +12,7 @@ import {
   MAT_DIALOG_DATA,
   MatDialogActions,
   MatDialogModule,
+  MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -19,6 +20,9 @@ import { MatInputModule } from '@angular/material/input';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { SoundVo } from '../../../model/sound.model';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { SoundsService } from '../../../services/sounds.services';
+import { catchError, of, tap } from 'rxjs';
+import { SoundboardPageComponent } from '../soundboard-page.component';
 
 @Component({
   selector: 'app-ajout-sound-dialog.component',
@@ -37,6 +41,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
   styleUrl: './ajout-sound-dialog.component.scss',
 })
 export class AjoutSoundDialogComponent {
+  readonly dialogRef = inject(MatDialogRef<SoundboardPageComponent>);
+
   data = inject<{ isAdmin: boolean }>(MAT_DIALOG_DATA);
   newSoundForm: FormGroup;
 
@@ -47,7 +53,10 @@ export class AjoutSoundDialogComponent {
 
   readonly separatorKeysCodes = [ENTER, COMMA] as const;
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(
+    private formBuilder: FormBuilder,
+    private soundService: SoundsService,
+  ) {
     this.newSoundForm = this.formBuilder.group({
       nom: new FormControl('', [Validators.required]),
       tags: new FormControl([], []),
@@ -110,6 +119,19 @@ export class AjoutSoundDialogComponent {
       toRepeat: this.newSoundForm.get('toRepeat')?.value,
       isValide: this.data.isAdmin,
     };
+
+    this.soundService
+      .addSoundService(pendingSound, this.soundFile, this.imageFile)
+      .pipe(
+        tap((updatedSounds) => {
+          this.dialogRef.close(updatedSounds);
+        }),
+        catchError((error) => {
+          console.log(error);
+          return of();
+        }),
+      )
+      .subscribe();
 
     console.log(pendingSound);
   }

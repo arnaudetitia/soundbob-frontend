@@ -139,6 +139,18 @@ export class SoundboardPageComponent implements OnInit {
       width: '75vw',
       disableClose: true,
     });
+
+    dialogRef
+      .afterClosed()
+      .pipe(
+        tap((soundUpdated) => {
+          if (soundUpdated) {
+            this.allSounds.set(soundUpdated);
+            this.filterSounds();
+          }
+        }),
+      )
+      .subscribe();
   }
 
   goToAdminPage() {
